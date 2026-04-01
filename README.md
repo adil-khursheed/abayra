@@ -338,12 +338,13 @@ pnpm add @payloadcms/db-vercel-postgres
 ```ts
 // payload.config.ts
 import { vercelPostgresAdapter } from '@payloadcms/db-vercel-postgres'
+import {env} from "@/env"
 
 export default buildConfig({
   // ...
   db: vercelPostgresAdapter({
     pool: {
-      connectionString: process.env.POSTGRES_URL || '',
+      connectionString: env.POSTGRES_URL || '',
     },
   }),
   // ...
@@ -358,6 +359,7 @@ pnpm add @payloadcms/storage-vercel-blob
 ```ts
 // payload.config.ts
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import {env} from "@/env"
 
 export default buildConfig({
   // ...
@@ -366,7 +368,7 @@ export default buildConfig({
       collections: {
         [Media.slug]: true,
       },
-      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+      token: env.BLOB_READ_WRITE_TOKEN || '',
     }),
   ],
   // ...

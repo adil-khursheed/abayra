@@ -12,10 +12,11 @@ tags: [payload, database, mongodb, postgres, sqlite, transactions]
 
 ```typescript
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
+import {env} from "@/env"
 
 export default buildConfig({
   db: mongooseAdapter({
-    url: process.env.DATABASE_URL,
+    url: env.DATABASE_URL,
   }),
 })
 ```
@@ -24,11 +25,12 @@ export default buildConfig({
 
 ```typescript
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import {env} from "@/env"
 
 export default buildConfig({
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: env.DATABASE_URL,
     },
     push: false, // Don't auto-push schema changes
     migrationDir: './migrations',
@@ -144,6 +146,7 @@ Available storage adapters:
 
 ```typescript
 import { s3Storage } from '@payloadcms/storage-s3'
+import {env} from "@/env"
 
 export default buildConfig({
   plugins: [
@@ -151,13 +154,13 @@ export default buildConfig({
       collections: {
         media: true,
       },
-      bucket: process.env.S3_BUCKET,
+      bucket: env.S3_BUCKET,
       config: {
         credentials: {
-          accessKeyId: process.env.S3_ACCESS_KEY_ID,
-          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+          accessKeyId: env.S3_ACCESS_KEY_ID,
+          secretAccessKey: env.S3_SECRET_ACCESS_KEY,
         },
-        region: process.env.S3_REGION,
+        region: env.S3_REGION,
       },
     }),
   ],
@@ -170,17 +173,18 @@ export default buildConfig({
 
 ```typescript
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
+import {env} from "@/env"
 
 export default buildConfig({
   email: nodemailerAdapter({
     defaultFromAddress: 'noreply@example.com',
     defaultFromName: 'My App',
     transportOptions: {
-      host: process.env.SMTP_HOST,
+      host: env.SMTP_HOST,
       port: 587,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: env.SMTP_USER,
+        pass: env.SMTP_PASS,
       },
     },
   }),
@@ -191,12 +195,13 @@ export default buildConfig({
 
 ```typescript
 import { resendAdapter } from '@payloadcms/email-resend'
+import {env} from "@/env"
 
 export default buildConfig({
   email: resendAdapter({
     defaultFromAddress: 'noreply@example.com',
     defaultFromName: 'My App',
-    apiKey: process.env.RESEND_API_KEY,
+    apiKey: env.RESEND_API_KEY,
   }),
 })
 ```

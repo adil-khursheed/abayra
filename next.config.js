@@ -1,6 +1,12 @@
-import { withPayload } from '@payloadcms/next/withPayload'
+import { withPayload } from '@payloadcms/next/withPayload';
+import { createJiti } from "jiti";
+import { fileURLToPath } from 'node:url';
 
-import redirects from './redirects.js'
+const jiti = createJiti(fileURLToPath(import.meta.url));
+
+import redirects from './redirects.js';
+
+await jiti.import("./src/env");
 
 const NEXT_PUBLIC_SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 

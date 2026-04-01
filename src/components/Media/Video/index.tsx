@@ -3,6 +3,7 @@
 import { cn } from '@/utilities/cn'
 import React, { useEffect, useRef } from 'react'
 
+import { env } from '@/env'
 import type { Props as MediaProps } from '../types'
 
 export const Video: React.FC<MediaProps> = (props) => {
@@ -35,7 +36,7 @@ export const Video: React.FC<MediaProps> = (props) => {
         playsInline
         ref={videoRef}
       >
-        <source src={`${process.env.NEXT_PUBLIC_SERVER_URL}/media/${filename}`} />
+        <source src={`${env.NEXT_PUBLIC_SERVER_URL}/media/${filename}`} />
       </video>
     )
   }

@@ -1,16 +1,16 @@
-import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
+import { notFound } from 'next/navigation'
 
-import { RenderBlocks } from '@/blocks/RenderBlocks'
-import { RenderHero } from '@/heros/RenderHero'
-import { generateMeta } from '@/utilities/generateMeta'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
-import { draftMode } from 'next/headers'
+
+import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { homeStaticData } from '@/endpoints/seed/home-static'
-import React from 'react'
+import { RenderHero } from '@/heros/RenderHero'
+import { generateMeta } from '@/utilities/generateMeta'
 
 import type { Page } from '@/payload-types'
-import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -58,11 +58,12 @@ export default async function Page({ params }: Args) {
   if (!page) {
     return notFound()
   }
+  console.log(page)
 
   const { hero, layout } = page
 
   return (
-    <article className="pt-16 pb-24">
+    <article>
       <RenderHero {...hero} />
       <RenderBlocks blocks={layout} />
     </article>
