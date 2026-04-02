@@ -1,10 +1,13 @@
-import { cn } from '@/utilities/cn'
 import React from 'react'
+
+import { Media } from '@/components/Media'
 import { RichText } from '@/components/RichText'
-import type { DefaultDocumentIDType } from 'payload'
-import type { ContentBlock as ContentBlockProps } from '@/payload-types'
+import { cn } from '@/utilities/cn'
 
 import { CMSLink } from '../../components/Link'
+
+import type { ContentBlock as ContentBlockProps } from '@/payload-types'
+import type { DefaultDocumentIDType } from 'payload'
 
 export const ContentBlock: React.FC<
   ContentBlockProps & {
@@ -23,20 +26,35 @@ export const ContentBlock: React.FC<
 
   return (
     <div className="container my-16">
-      <div className="grid grid-cols-4 lg:grid-cols-12 gap-y-8 gap-x-16">
+      <div className="grid grid-cols-4 gap-x-16 gap-y-8 lg:grid-cols-12">
         {columns &&
           columns.length > 0 &&
           columns.map((col, index) => {
-            const { enableLink, link, richText, size } = col
+            const { enableLink, link, richText, size, media } = col
 
             return (
               <div
-                className={cn(`col-span-4 lg:col-span-${colsSpanClasses[size!]}`, {
-                  'md:col-span-2': size !== 'full',
-                })}
+                className={cn(
+                  `relative col-span-4 lg:col-span-${colsSpanClasses[size!]}`,
+                  {
+                    'md:col-span-2': size !== 'full',
+                  },
+                  'flex items-center gap-4',
+                )}
                 key={index}
               >
-                {richText && <RichText data={richText} enableGutter={false} />}
+                <div className="relative h-96 w-full max-w-1/2 overflow-hidden rounded-2xl">
+                  {media && typeof media === 'object' && (
+                    <Media fill imgClassName="-z-10 object-cover" priority resource={media} />
+                  )}
+                </div>
+                {richText && (
+                  <RichText
+                    className="w-full text-2xl font-semibold italic md:text-4xl"
+                    data={richText}
+                    enableGutter={false}
+                  />
+                )}
 
                 {enableLink && <CMSLink {...link} />}
               </div>

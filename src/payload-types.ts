@@ -520,6 +520,7 @@ export interface Page {
         columns?:
           | {
               size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
+              media?: (string | null) | Media;
               richText?: {
                 root: {
                   type: string;
@@ -910,6 +911,7 @@ export interface ContentBlock {
   columns?:
     | {
         size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
+        media?: (string | null) | Media;
         richText?: {
           root: {
             type: string;
@@ -1356,6 +1358,7 @@ export interface ContentBlockSelect<T extends boolean = true> {
     | T
     | {
         size?: T;
+        media?: T;
         richText?: T;
         enableLink?: T;
         link?:

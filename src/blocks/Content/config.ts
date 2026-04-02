@@ -1,5 +1,3 @@
-import type { Block, Field } from 'payload'
-
 import {
   FixedToolbarFeature,
   HeadingFeature,
@@ -8,6 +6,8 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 import { link } from '@/fields/link'
+
+import type { Block, Field } from 'payload'
 
 const columnFields: Field[] = [
   {
@@ -32,6 +32,11 @@ const columnFields: Field[] = [
         value: 'full',
       },
     ],
+  },
+  {
+    name: 'media',
+    type: 'upload',
+    relationTo: 'media',
   },
   {
     name: 'richText',

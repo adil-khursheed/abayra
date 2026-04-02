@@ -58,7 +58,6 @@ export default async function Page({ params }: Args) {
   if (!page) {
     return notFound()
   }
-  console.log(page)
 
   const { hero, layout } = page
 

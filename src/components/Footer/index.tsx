@@ -21,8 +21,7 @@ export async function Footer() {
             &copy; {copyrightDate} {copyrightName}
             {copyrightName.length && !copyrightName.endsWith('.') ? '.' : ''} All rights reserved.
           </p>
-          <hr className="mx-4 hidden h-4 w-px border-l border-neutral-400 md:inline-block" />
-          <p>Developed by CodeZora</p>
+
           <p className="md:ml-auto">
             <a className="text-black dark:text-white" href="https://codezora.com">
               Crafted by CodeZora
